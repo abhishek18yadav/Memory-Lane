@@ -1,5 +1,11 @@
 pmOnFail: ignore
 
+packages:
+  - frontend
+
+allowBuilds:
+  esbuild: true
+
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
