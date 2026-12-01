@@ -69,3 +69,10 @@ Create backend/.env:
 
     RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxx
     RAZORPAY_KEY_SECRET=xxxxxxxxxxxxxxxxxxxx
+
+    ## Live Demo
+
+- **Frontend (Netlify):** [https://mydizidiary.netlify.app/signin)
+- **Backend API (Render):** [ https://memory-lane-tuat.onrender.com)
+
+> **Note:** The backend is hosted on Render's free tier, so the first request may take 30–50 seconds to wake up the server.
