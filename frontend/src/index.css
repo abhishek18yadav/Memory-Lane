@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Patrick Hand", cursive;
+
+  --color-ivory: #fbf7ef;
+  --color-parchment: #f1e7d3;
+  --color-paper: #fffcf5;
+  --color-line: #e2d3b8;
+  --color-ink: #3a2e28;
+  --color-ink-soft: #6e5d52;
+  --color-sienna: #9c4a2c;
+  --color-sienna-dark: #7a3820;
+  --color-sage: #6f8160;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-ivory font-serif text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sienna);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Backgrounds ---------- */
+
+/* Paper grain (SVG noise) */
+.paper-texture {
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Soft watercolour wash on cream */
+.watercolor-bg {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(40rem 28rem at 8% 0%, rgba(224, 196, 160, 0.35), transparent 70%),
+    radial-gradient(36rem 26rem at 95% 15%, rgba(190, 205, 178, 0.3), transparent 70%),
+    radial-gradient(44rem 30rem at 60% 110%, rgba(230, 200, 190, 0.32), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.25 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+/* ---------- Diary book ---------- */
+
+.book-cover {
+  background: linear-gradient(135deg, #8a3f25, #6e301b);
+  box-shadow:
+    0 40px 60px -30px rgba(58, 46, 40, 0.55),
+    0 18px 30px -18px rgba(58, 46, 40, 0.4);
+}
+
+.page {
+  position: relative;
+  /* page stack edges */
+  box-shadow:
+    0 1px 0 #efe4cf,
+    0 2px 0 #e8dcc4,
+    0 3px 0 #efe4cf,
+    0 4px 0 #e3d5bb;
+}
+
+.page-left {
+  box-shadow:
+    inset -28px 0 32px -26px rgba(58, 46, 40, 0.35),
+    0 1px 0 #efe4cf, 0 2px 0 #e8dcc4, 0 3px 0 #efe4cf, 0 4px 0 #e3d5bb;
+}
+
+.page-right {
+  box-shadow:
+    inset 28px 0 32px -26px rgba(58, 46, 40, 0.35),
+    0 1px 0 #efe4cf, 0 2px 0 #e8dcc4, 0 3px 0 #efe4cf, 0 4px 0 #e3d5bb;
+}
+
+/* single-page (mobile) binding shadow on the left */
+@media (max-width: 1023px) {
+  .page-right {
+    box-shadow:
+      inset 18px 0 22px -18px rgba(58, 46, 40, 0.35),
+      0 1px 0 #efe4cf, 0 2px 0 #e8dcc4, 0 3px 0 #efe4cf, 0 4px 0 #e3d5bb;
+  }
+}
+
+/* Page curl in the bottom-right corner */
+.page-curl::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+  border-bottom-right-radius: 1rem;
+  background: linear-gradient(315deg, #e4d6bc 0%, #f4ecdc 42%, rgba(255, 252, 245, 0) 52%);
+  box-shadow: -2px -2px 6px -3px rgba(58, 46, 40, 0.25);
+  pointer-events: none;
+}
+
+/* Red margin line */
+.margin-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.75rem;
+  width: 1px;
+  background: rgba(196, 92, 92, 0.35);
+  pointer-events: none;
+}
+
+/* Ruled lines that scroll with the text */
+.ruled {
+  --line: 2.25rem;
+  line-height: var(--line);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--line) - 1px),
+    rgba(120, 146, 186, 0.32) calc(var(--line) - 1px),
+    rgba(120, 146, 186, 0.32) var(--line)
+  );
+  background-size: 100% var(--line);
+  background-attachment: local;
+}
+
+.ruled::placeholder {
+  color: rgba(110, 93, 82, 0.55);
+}
+
+/* Subtle page-turn when switching dates */
+@keyframes page-turn {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(-9deg) translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1600px) rotateY(0) translateX(0);
+  }
+}
+.animate-page-turn {
+  transform-origin: left center;
+  animation: page-turn 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise-in 0.6s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-10px) rotate(-4deg); }
+}
+.animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+/* ---------- react-calendar (custom theme, no default CSS) ---------- */
+
+.diary-calendar {
+  width: 100%;
+  font-family: var(--font-serif);
+}
+.diary-calendar .react-calendar__navigation {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.diary-calendar .react-calendar__navigation button {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.diary-calendar .react-calendar__navigation__label {
+  flex-grow: 1 !important;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+}
+.diary-calendar .react-calendar__navigation button:enabled:hover {
+  background: var(--color-parchment);
+}
+.diary-calendar .react-calendar__navigation button:disabled {
+  opacity: 0.35;
+}
+.diary-calendar .react-calendar__month-view__weekdays {
+  text-align: center;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+  margin-bottom: 0.25rem;
+}
+.diary-calendar .react-calendar__month-view__weekdays abbr {
+  text-decoration: none;
+}
+.diary-calendar .react-calendar__tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: 2.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  transition: background-color 0.15s, color 0.15s;
+}
+.diary-calendar .react-calendar__year-view .react-calendar__tile,
+.diary-calendar .react-calendar__decade-view .react-calendar__tile {
+  aspect-ratio: auto;
+  padding: 0.85rem 0.25rem;
+}
+.diary-calendar .react-calendar__month-view__days__day--neighboringMonth {
+  color: rgba(110, 93, 82, 0.45);
+}
+.diary-calendar .react-calendar__tile:enabled:hover {
+  background: var(--color-parchment);
+}
+.diary-calendar .react-calendar__tile:disabled {
+  color: rgba(110, 93, 82, 0.3);
+  cursor: not-allowed;
+}
+.diary-calendar .react-calendar__tile--now {
+  box-shadow: inset 0 0 0 2px var(--color-sienna);
+  font-weight: 700;
+  color: var(--color-sienna);
+}
+.diary-calendar .react-calendar__tile--active,
+.diary-calendar .react-calendar__tile--active:enabled:hover {
+  background: var(--color-sienna);
+  color: var(--color-ivory);
+}
+.diary-calendar .entry-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 0.3rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 9999px;
+  background: var(--color-sage);
+  transform: translateX(-50%);
+}
+.diary-calendar .react-calendar__tile--active .entry-dot {
+  background: var(--color-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-turn,
+  .animate-rise,
+  .animate-float {
+    animation: none;
+  }
+}
